@@ -1,8 +1,10 @@
-# Внесенные изменения в EFI на основе OpenCore
+# Changes made to EFI based on OpenCore
 
-Я делал все по гайду с сайта dortania для платформы x99 - https://dortania.github.io/OpenCore-Install-Guide/config-HEDT/haswell-e.html
+[Русский](./opencore_info_RU.md) | English
 
-Вот список заметок и изменений которые я сформировал следуя этому гайду:
+I did everything according to the guide from the dortania website for the x99 platform - https://dortania.github.io/OpenCore-Install-Guide/config-HEDT/haswell-e.html
+
+Here is a list of notes and changes that I have compiled following this guide:
 
 ```
 ------
@@ -11,16 +13,16 @@ Kexts
 
 ------
 
-Обязательные:
+Required:
 
 Lilu
 VirtualSMC
 WhateverGreen
 
 -
-Опциональные:
+Optional:
 
-кексты-плагины для VirtualSMC
+kexts-plug-ins for VirtualSMC
 AppleALC
     https://github.com/acidanthera/AppleALC/
 
@@ -30,10 +32,10 @@ AppleALC
 RealtekRTL8111
 
 USBInjectAll v0.8.1 - https://github.com/daliansky/OS-X-USB-Inject-All
-    Можно донастроить с помощью - https://github.com/USBToolBox/tool
-    Можно донастроить с помощью - https://github.com/corpnewt/USBMap
-    Можно донастроить с помощью - https://github.com/benbaker76/Hackintool
-    Можно донастроить с помощью - https://ihackline.com/usb-legacy-kext/
+    You can customize it using - https://github.com/USBToolBox/tool
+    You can customize it using - https://github.com/corpnewt/USBMap
+    You can customize it using - https://github.com/benbaker76/Hackintool
+    You can customize it using - https://ihackline.com/usb-legacy-kext/
 
 CpuTscSync
     https://github.com/acidanthera/CpuTscSync
@@ -46,7 +48,7 @@ NVMeFix
 
 Ethernet
     https://github.com/Mieze/RTL8111_driver_for_OS_X/releases/download/2.4.2/RealtekRTL8111-V2.4.2.zip
-    * более новые версии не работают, по крайней мере на данной конфигурации ПК в macOS Ventura
+* newer versions do not work, at least on this PC configuration in macOS Ventura
 
 RestrictEvents
     https://github.com/acidanthera/RestrictEvents
@@ -56,8 +58,8 @@ FeatureUnlock
 
 VoodooHDA
     https://github.com/CloverHackyColor/VoodooHDA
-    * ставить в систему, а не в папку с кекстами в EFI - https://www.applelife.ru/threads/delaem-zvuk-na-osnove-voodoohda.18413/page-274#post-938553
-    * нужен частично или полностью отключенный SIP
+    * install it in the system, not in the folder with the cupcakes in EFI - https://www.applelife.ru/threads/delaem-zvuk-na-osnove-voodoohda.18413/page-274#post-938553
+    * partially or completely disabled SIP is needed
 
 
 
@@ -71,19 +73,19 @@ SSDTs
 High End Desktop
 Haswell-E
 
-Есть 3 способа для SSDT:
-1. Использовать универсальные заранее созданные файлы - Prebuilt
-2. Использовать инструменты автоматизирующие создание SSDT под конкретное оборудование - Automated tools
-3. Ручное создание и компиляция SSDT-файлов - Manually creating them
+There are 3 ways for SSDT:
+1. Use universal Prebuilt files.
+2. Use tools that automate the creation of SSDT for specific equipment - Automated tools
+3. Manual creation and compilation of SSDT files - Manually creating them
 
 SSDT-EC:
-    SSDT-EC-USBX-DESKTOP - для Desktop поколения Skylake+
-    SSDT-EC-DESKTOP - для поколения Broadwell и более старых
-    Но на https://dortania.github.io/Getting-Started-With-ACPI/ssdt-methods/ssdt-prebuilt.html#haswell-and-broadwell-e ссылка на Skylake+, хотя это раздел для Haswell
+SSDT-EC-USBX-DESKTOP - for Skylake+ Desktop generation
+    SSDT-EC-DESKTOP - for the Broadwell generation and older
+    But on https://dortania .github.io/Getting-Started-With-ACPI/ssdt-methods/ssdt-prebuilt.html#haswell-and-broadwell-e link to Skylake+, although this is a section for Haswell
 
 SSDT-RTC0-RANGE:
-    SSDT-AWAC - для большинства случаев
-    SSDT-RTC0-RANGE-HEDT - для x99 и x299
+SSDT-AWAC - for most cases
+    SSDT-RTC0-RANGE-HEDT - for x99 and x299
 
 
 
@@ -100,8 +102,8 @@ config.plist
 ACPI
 
 Add
-Удаляем все пункты, которые там были
-Добавляем все файлы из папки ACPI
+We delete all the items that were there.
+Adding all files from the ACPI folder
 
 
 
@@ -123,9 +125,9 @@ DeviceProperties
 
 Add
 
-Обычно звук располагается в карте устройств по пути
+Usually the sound is located in the device map along the way
 PciRoot(0x0)/Pci(0x1b,0x0)
-И для работы звука с кекстом AppleALC нужно добавить параметр layout-id с значением лэйаута из таблицы совместимости
+And to work with the AppleALC kext, you need to add the layout-id parameter with the layout value from the compatibility table.
 https://github.com/acidanthera/AppleALC/wiki/Supported-codecs
 
 
@@ -135,9 +137,9 @@ Kernel
 
 Add
 
-Удаляем все пункты, которые были изначально
-Добавляем кексты из папки Kexts
-!!! ОБЯЗАТЕЛЬНО ставим кекст Lilu на первое место в списке
+We delete all the items that were originally
+Adding cupcakes from the Kexts folder
+!!! Be SURE to put the Lilu cupcake at the top of the list.
 
 
 Emulate
@@ -157,7 +159,7 @@ DisableIoMapper	YES
 LapicKernelPanic	NO
 PanicNoKextDump	YES
 PowerTimeoutKernelPanic	YES
-XhciPortLimit	YES              -      Отключить, если используется macOS 11.3+
+XhciPortLimit YES - Disable if using macOS 11.3+
 CustomSMBIOSGuid: NO
 DisableIoMapperMapping: NO
 DisableLinkeditJettison: YES
@@ -167,7 +169,7 @@ IncreasePciBarSize: NO
 LegacyCommpage: NO
 SetApfsTrimTimeout: -1
 
-DisableIoMapperMapping - требуется включить, если у вас возникли проблемы с Wi-Fi/Ethernet/Thunderbolt при включённом VT-D и установленной памяти более 16 ГБ. Эта проблема требует исправления таблицы DMAR. (открывает новое окно)с удаленными зарезервированными областями памяти
+DisableIoMapperMapping - must be enabled if you have problems with Wi-Fi/Ethernet/Thunderbolt with VT-D enabled and more than 16 GB of memory installed. This issue requires fixing the DMAR table. (opens a new window) with deleted reserved memory areas
 
 
 Scheme
@@ -261,10 +263,10 @@ ConnectDrivers: YES
 
 Drivers
 
-Удаляем все пункты, которые были изначально
-Добавляем .efi-файлы из папки Drivers
-!!! ОБЯЗАТЕЛЬНО ставим драйвер OpenRuntime.efi
- на первое место в списке
+We delete all the items that were originally
+Adding .efi files from the Drivers folder
+!!! Be sure to put the OpenRuntime.efi driver
+at the top of the list.
 
 
 Quirks

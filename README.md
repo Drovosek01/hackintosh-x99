@@ -1,93 +1,95 @@
-Папки EFI c загрузчиками OpenCore и Clover для платформы x99 (для моего компьютера)
+[Русский](./README_RU.md) | English
 
-Я записал видео-гайды по установке, настройке и "осознанию" хакинтоша как x99 так и других платформ - https://www.youtube.com/playlist?list=PLRtO9enVjtINFUYl7YPQMhmYMxRZ83QUU
+EFI folders with OpenCore and Clover boot loaders for the x99 platform (for my computer)
 
-## Железо:
+I have recorded video guides on installing, configuring, and "realizing" hackintosh on both x99 and other platforms - https://www.youtube.com/playlist?list=PLRtO9enVjtINFUYl7YPQMhmYMxRZ83QUU
 
-- Процессор: Intel Xeon E5-2666 v3 (Haswell-EP)
-- Видеокарта: Sapphire RX580 Nitro+ 4Gb | RX 6600
-- ОЗУ: 64GB (16 x 4) 1600 MHz Samsung ECC Reg
-- Материнская плата: Jingyue X99 Titanium D3
-  - Чипсет: Intel Lynx Point B85
-  - Сетевая карта: Realtek RL8168/8111 Ethernet
-  - Аудио чип: ALC887
+## Hardware:
+
+- Processor: Intel Xeon E5-2666 v3 (Haswell-EP)
+- Graphics Card: Sapphire RX580 Nitro+ 4Gb | RX 6600
+- RAM: 64GB (16 x 4) 1600 MHz Samsung ECC Reg
+- Motherboard: Jingyue X99 Titanium D3
+  - Chipset: Intel Lynx Point B85
+  - Network card: Realtek RL8168/8111 Ethernet
+- Audio chip: ALC887
 - Wifi + Bluetooth: Broadcom BCM4331 (BCM94331) 802.11n
-- Накопители:
+- Drives:
   - WD Black SN730 1TB - SSD NVMe
   - 2 Western Digital HDD
-- Блок питания: Aerocool VX Plus 500
-- Мониторы:
-  - EnVision LCD2361 (1920x1080) - по DVI-D
-  - HP Z23n (1920x1080) - по DisplayPort
+- Power supply: Aerocool VX Plus 500
+- Monitors:
+  - EnVision LCD2361 (1920x1080) - via DVI-D
+  - HP Z23n (1920x1080) - via DisplayPort
 
-## Что НЕ работает:
+## What doesn't work:
 
-1. Сон, но это стандартно у китайских материнских плат x99.
-   - Я и не пытался это исправить, для моего ПК сон не нужен
-2. Звук со стандартными кекстами
-   - AppleALC с подбором стандартных layout-id - не помог, вывода аудио нет
-   - VoodooHDA с перемещением его в /Library/Extensions и отключением SIP - не помог, вывода аудио нет
-   - Чтобы решить эту проблему нужно создать собственный [layout для AppleALC по гайду](https://github.com/5T33Z0/AppleALC-Guides) или подобрать пины для VoodooHDA с помощью [PinConfigurator](https://github.com/benbaker76/PinConfigurator) или попросить помощи по [VoodooHDA на applelife](https://applelife.ru/threads/delaem-zvuk-na-osnove-voodoohda.18413/)
+1. Sleep, but this is standard on Chinese x99 motherboards.
+   - I didn't try to fix it, I don't need sleep for my PC.
+2. Sound with standard kexes
+- AppleALC with the selection of standard layout-ids - did not help, there is no audio output
+   - VoodooHDA with moving it to /Library/Extensions and disabling SIP - did not help, there is no audio output
+   - To solve this problem, you need to create your own [layout for AppleALC according to the guide](https://github.com/5T33Z0/AppleALC-Guides ) or select pins for VoodooHDA using [PinConfigurator](https://github.com/benbaker76/PinConfigurator ) or ask for help on [VoodooHDA on applelife](https://applelife.ru/threads/delaem-zvuk-na-osnove-voodoohda.18413/)
 
-## Что работает:
+## What works:
 
-Вроде бы, все остальное работает
+Everything else seems to be working.
 
-Я пробовал заменить RX 580 на RX 6600 и она тоже работает, достаточно в аргументы загрузки добавить аргумент `agdpmod=pikera`
+I tried replacing the RX 580 with the RX 6600 and it works too, just add the `agdpmod=pikera` argument to the boot arguments
 
-## Какие macOS работаю:
+## Which macOS do I work on:
 
-С последними папками EFI...
+With the latest EFI folders...
 
-Я установил и проверил запуск:
+I have installed and verified the launch of:
 - macOS Ventura 13.7.5
 - macOS Mojave 10.14.6
 
-И они запустились без проблем
+And they started without any problems.
 
 
-## Выявленные особенности:
+## Identified features:
 
-Эти особенности относятся к "версии папки EFI" - Beta 0.1.
+These features relate to the "EFI folder version" - Beta 0.1.
 
-После переезда на OpenCore 1.0.5 и Clover 5163 я не проверял остались ли нюансы из этого списка.
+After moving to OpenCore 1.0.5 and Clover 5163, I didn't check if there were any nuances left from this list.
 
-1. С заметной частотой OpenCore 0.87 запускает меню (Picker) с GUI довольно долго, иногда примерно секунд 15-20, а иногда быстро 2-5 секунд.
-   - Наверное это особенности Debug версии
-2. При запуске OpenCore 0.87 Debug с включенными всеми дебаг квирками и аргументами ядра, буквы перед появлением меню (Picker) довольно большие
-   - Но при использовании релиз версии и отключением дебаг квирков и аргументов загрузки, надеюсь, это не будет проблемой
-3. Скорость перемещения курсора в меню OpenCore 0.87 Debug довольно медленная, точнее курсор лагает, но это пустяк
-4. Иногда при запуске macOS Monterey появлялась паника ядра на строке `proc_pidpathinfo_internal : EACCESS returned by vnode_lookup for pid 241`
+1. With a noticeable frequency, OpenCore 0.87 launches the menu (Picker) from the GUI for quite a long time, sometimes for about 15-20 seconds, and sometimes quickly for 2-5 seconds.
+   - Probably these are the features of the Debug version
+2. When running OpenCore 0.87 Debug with all debug quirks and kernel arguments enabled, the letters before the menu (Picker) appear are quite large.
+   - But when using the release version and disabling debug quirks and download arguments, I hope this won't be a problem.
+3. The cursor movement speed in the OpenCore 0.87 Debug menu is quite slow, or rather the cursor is lagging, but this is nothing
+4. Sometimes, when starting macOS Monterey, a kernel panic appeared on the line `proc_pidpathinfo_internal : EACCESS returned by vnode_lookup for pid 241`
    - https://www.applelife.ru/threads/opencore-obsuzhdenie-i-ustanovka.2944066/page-806#post-1022916
-5. При добавлении SSDT-PLUG (с dortania), управление питанием процессора работает без проблем на первый взгляд, но если запускать многопоточную нагрузку (например в Cinebench R23), то средняя частота ядра не поднимается выше 2,5 ГГц. Проблема решается использованием кекста PMDrvr, либо включением квирка `AppleXcpmForceBoost`
-   - Но при использовании квирка `AppleXcpmForceBoost` процессор, по первым ощущениям, реже опускается к низким частотам и в Intel Power Gadget в пункте Core Req указывается 25,5 ГГц
-   - https://www.applelife.ru/threads/machinist-x99k9-v2.2948848/page-30#post-1023013
-6. Для того, чтобы запустилась macOS Mojave помимо задания значения `-1` для пунктов `MinDate` и `MinVersion` нужно еще выставить значение `Disabled` для пункта `SecureBootModel`
-   - Иначе будет остановка на строке `oscb no suitable signature`
+5. When adding the SSDT PLUG (with dortania), processor power management works without problems at first glance, but if you run a multithreaded load (for example, in Cinebench R23), the average core frequency does not rise above 2.5 GHz. The problem is solved by using the PMDrvr kext, or by enabling the quirk `AppleXcpmForceBoost`
+   - But when using Quirk's AppleXcpmForceBoost, the processor, according to first impressions, drops to low frequencies less often, and in the Intel Power Gadget, 25.5 GHz is indicated in the Core Req item
+- https://www.applelife.ru/threads/machinist-x99k9-v2.2948848/page-30#post-1023013
+6. In order for macOS Mojave to start, in addition to setting the value `-1` for the items `minDate` and `MinVersion`, you also need to set the value `Disabled` for the item `SecureBootModel`
+   - Otherwise, there will be a stop on the line `oscb no suitable signature`
    - https://dortania.github.io/OpenCore-Install-Guide/troubleshooting/extended/kernel-issues.html#stuck-on-ocb-loadimage-failed-security-violation
-7. В BIOS/UEFI есть пункт `MSR Lock Control` и изменение значения на `Disable` (изначально стоит `Enable`), позволяет не включать квирки `AppleCpuPmCfgLock` и `AppleXcpmCfgLock`
-   - В BIOS/UEFI при выделении этого пункта сбоку написано "Enable - MSR 3Ah, MSR 0E2h and CSR 80h will locked. Power Good reset needed to remove lock bits"
-8. Без использования квирка `AppleXcpmExtraMsrs` macoS Monterey не грузится
-9. ~~Столкнулся с той же проблемой, что и на платформе x79. При запуске Windows - она запускается только с 4 раза если запускать ее после перезапуска из macOS~~
-   - https://github.com/acidanthera/bugtracker/issues/2184
+7. In the BIOS/UEFI there is an item `MSR Lock Control` and changing the value to `Disable` (initially it is `Enable`), it allows you not to turn on the quirks `AppleCpuPmCfgLock` and `AppleXcpmCfgLock`
+   - In the BIOS/UEFI, when selecting this item, it says on the side "Enable - MSR 3Ah, MSR 0E2h and CSR 80h will be locked. Power Good reset needed to remove lock bits"
+8. macOS Monterey does not load without using quirk `AppleXcpmExtraMsrs`
+9. ~~Faced the same problem as on the x79 platform. When starting Windows - it starts only 4 times if you run it after restarting from macOS~~
+- https://github.com/acidanthera/bugtracker/issues/2184
    - https://applelife.ru/threads/opencore-obsuzhdenie-i-ustanovka.2944066/page-806#post-1023286
-   - Надеюсь это можно исправить использованием Clover
-     - Попробовал в Clover 5150 на основе [этого EFI](https://github.com/Andrej-Antipov/X99-K9-Machinist-Hackintosh/blob/main/Clover-5150-Ventura-X99K9-iEngeneer.zip) - проблема с запуском Windows после macOS Monterey повторилась
-     - Проверил, использование Clover не исправляет эту проблему
-   - РЕШЕНО. Проблема из-за установленного драйвера "Series C220". Если его не устанавливать (без разницы откуда, хоть из SDI, хоть из центра обновлений Windows), то, вроде бы, Windows запускается нормально. Подробнее об экспериментах по ссылкам ниже
+   - I hope this can be fixed using Clover
+     - Tried it in Clover 5150 based on [this EFI](https://github.com/Andrej-Antipov/X99-K9-Machinist-Hackintosh/blob/main/Clover-5150-Ventura-X99K9-iEngeneer.zip) - the problem with Windows startup after macOS Monterey has been repeated
+     - I checked, using Clover does not fix this problem.
+   "IT'S SETTLED. The problem is due to the installed "Series C220" driver. If you don't install it (it doesn't matter from where, even from SDI, even from the Windows Update Center), then Windows seems to start normally. Read more about the experiments at the links below
      - https://applelife.ru/threads/clover.42089/page-1511#post-1023382
      - https://github.com/acidanthera/bugtracker/issues/2184#issuecomment-1358762964
      - https://github.com/acidanthera/bugtracker/issues/2184#issuecomment-1359074912
      - https://github.com/acidanthera/bugtracker/issues/2184#issuecomment-1359119630
      - https://www.insanelymac.com/forum/topic/355090-loading-windows-broken-after-reboot-from-macos-monterey
-10. При создании отчета в AIDA64 (последняя версия 6.85.6300 Extreme) система полностью зависает на этапе "Debug - PCI", который отображается в левом нижнем углу окна. Поэтому отчет из AIDA64 сделать мне не получилось
-    - Естественно перед этим она зависала на этапе сканирования датчиков, но отключение пункта Строка состояния -> HWMon Modules -> PCH / Bibxy, позволила продвинуться дальше датчиков
+10. When creating a report in AIDA64 (latest version 6.85.6300 Extreme), the system freezes completely at the "Debug - PCI" stage, which is displayed in the lower-left corner of the window. Therefore, I couldn't make a report from AIDA64
+- Naturally, before that, it hung up at the sensor scanning stage, but disabling the Status Bar -> HWMon Modules -> PCH / Bibxy item allowed me to move beyond the sensors.
 
 ## TODO
 
-В отдельном файле [todo.md](./todo.md) тоже есть интересные заметки
+In a separate file [todo.md](./todo.md) there are interesting notes too
 
-## Интересные страницы
+## Interesting pages
 
 - https://www.tonymacx86.com/threads/the-perfect-customac-pro-x99-a-ii-i7-6950x-128gb-g-skill-tridentz-aorus-gtx-1080-ti-xtreme.211621/
 - https://github.com/KGP/X99-System-SSDTs
