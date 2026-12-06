@@ -1,3 +1,15 @@
+# Hackintosh on x99 with processor Haswell-EP
+
+---
+
+I have recorded video guides on installing, configuring, and "realizing" hackintosh on both x99 and other platforms - https://www.youtube.com/playlist?list=PLRtO9enVjtINFUYl7YPQMhmYMxRZ83QUU
+
+I haven’t had a computer on the x99 platform for a long time, so I can’t update and test hackintosh and macOS on this platform.
+
+Later, I moved to the Z690 on LGA 1700 platform and installed [hackintosh on PC with Intel i7-14700](https://github.com/Drovosek01/hackintosh-lga1700-raptor-lake-i7-14700-msi-z690-tomahawk)
+
+---
+
 [Русский](./README_RU.md) | English
 
 EFI folders with OpenCore and Clover boot loaders for the x99 platform (for my computer)
